@@ -1,6 +1,6 @@
 venv
 .DS_Store
-.lrc
+*.lrc
 .venv/
 __pycache__/
 .pytest_cache/
