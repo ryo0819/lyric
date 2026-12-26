@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      # openai-whisper は大きく、ロックファイルにビルド済みパッケージも無いので入れない。
+      # テストに要るのは certifi だけなので、uv.lock と同じ版をビルド済みパッケージで入れる。
+      - name: Install certifi
+        run: pip install --only-binary=":all:" "certifi==2026.10.23"
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
